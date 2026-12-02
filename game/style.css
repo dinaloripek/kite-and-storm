@@ -1,0 +1,42 @@
+/* Kite & Storm page frame: a dark cabinet around the canvas so the storm
+   colours carry the whole screen. */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #12142a;
+  font-family: system-ui, sans-serif;
+}
+
+.cabinet {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 14px;
+}
+
+canvas#game {
+  width: min(96vw, 1152px);
+  height: auto;
+  border: 3px solid #3a3a63;
+  border-radius: 10px;
+  box-shadow: 0 18px 60px rgba(0, 0, 0, 0.55);
+  background: #1d2340;
+  touch-action: none;
+  cursor: crosshair;
+}
+
+.hint {
+  margin: 0;
+  color: #b9bce0;
+  font-size: 13px;
+  text-align: center;
+}
