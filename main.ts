@@ -19,8 +19,12 @@ const caps = {
   game_path_max_bytes: 1000,
 };
 
-rmSync(outDir, { recursive: true, force: true });
 mkdirSync(outDir, { recursive: true });
+// Clear only the output directory's children: the grader mounts /output
+// itself, and the mount point must never be removed or recreated.
+for (const name of readdirSync(outDir)) {
+  rmSync(join(outDir, name), { recursive: true, force: true });
+}
 
 cpSync(join(repoRoot, 'game'), join(outDir, 'game'), { recursive: true });
 cpSync(join(repoRoot, 'screenshots'), join(outDir, 'screenshots'), { recursive: true });
